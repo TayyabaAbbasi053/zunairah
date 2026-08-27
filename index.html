@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .hero {
+    background-color: #a4baa3;
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-name {
+    position: absolute;
+    left: 0%;
+    top: 30%;
+    width: 68%;
+    height: 43%;
+  }
+
+  .hero-name img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero-swirl {
+    position: absolute;
+    left: 0.07%;
+    top: 71.48%;
+    width: 30.28%;
+    height: 28.61%;
+  }
+
+  .hero-swirl img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero-person {
+    position: absolute;
+    left: 54%;
+    top: 15.72%;
+    width: 41.81%;
+    height: 84.28%;
+  }
+
+  .hero-person img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: bottom;
+  }
+
+  .hero-arrow {
+    position: absolute;
+    left: 38%;
+    top: 2%;
+    width: 40%;
+    height: 30%;
+  }
+
+  .hero-arrow img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero-arrow-mobile {
+    display: none;
+  }
+
+  .hero-arrow-mobile img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero-music {
+    position: absolute;
+    left: 81.94%;
+    top: 7.42%;
+    width: 15%;
+    height: 8.30%;
+  }
+
+  .hero-music img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    .hero-name {
+      left: 0%;
+      top: 30%;
+      width: 54%;
+      height: 19%;
+    }
+
+    .hero-arrow {
+      display: none;
+    }
+
+    .hero-arrow-mobile {
+      display: block;
+      position: absolute;
+      left: 52%;
+      top: 20%;
+      width: 33.39%;
+      height: 14.70%;
+      transform: rotate(24deg);
+      transform-origin: left center;
+    }
+
+    .hero-person {
+      left: 45%;
+      top: auto;
+      bottom: 0;
+      width: 62%;
+      height: 92%;
+    }
+
+    .hero-swirl {
+      left: 4%;
+      top: 73%;
+      width: 32%;
+      height: 19%;
+    }
+
+    .hero-music {
+      left: 69%;
+      top: 5%;
+      width: 24%;
+      height: 6%;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-name">
+      <img src="assets/name.svg" alt="Zunairah Sarwar Portfolio">
+    </div>
+    <div class="hero-swirl">
+      <img src="assets/d1.svg" alt="">
+    </div>
+    <div class="hero-person">
+      <img src="assets/zunairah.svg" alt="Zunairah Sarwar">
+    </div>
+    <div class="hero-arrow">
+      <img src="assets/arro.svg" alt="">
+    </div>
+    <div class="hero-arrow-mobile">
+      <img src="assets/a1.svg" alt="">
+    </div>
+    <div class="hero-music">
+      <img src="assets/music.svg" alt="">
+    </div>
+  </section>
+
+</body>
+</html>
