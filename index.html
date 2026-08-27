@@ -46,6 +46,63 @@
     overflow: hidden;
   }
 
+  @keyframes heroRise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes heroPop {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes heroSway {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(1.5deg); }
+  }
+
+  @keyframes heroFadeOnly {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .hero-name,
+  .hero-swirl,
+  .hero-person,
+  .hero-arrow,
+  .hero-music {
+    opacity: 0;
+    animation: heroRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .hero-arrow-mobile {
+    opacity: 0;
+    animation: heroFadeOnly 0.9s ease forwards;
+  }
+
+  .hero-name { animation-delay: 0.1s; }
+  .hero-swirl { animation-delay: 0.5s; }
+  .hero-person { animation: heroPop 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.25s; }
+  .hero-arrow, .hero-arrow-mobile { animation-delay: 0.65s; }
+  .hero-music { animation-delay: 0.8s; }
+
+  .hero-swirl img {
+    animation: heroSway 5s ease-in-out infinite;
+    animation-delay: 1.4s;
+  }
+
   .hero-name {
     position: absolute;
     left: 0%;
@@ -601,6 +658,72 @@
       font-size: 2.6rem;
     }
   }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-fade {
+    opacity: 0;
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal-fade.in-view {
+    opacity: 1;
+  }
+
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+  .reveal-delay-4 { transition-delay: 0.32s; }
+  .reveal-delay-5 { transition-delay: 0.4s; }
+  .reveal-delay-6 { transition-delay: 0.48s; }
+  .reveal-delay-7 { transition-delay: 0.56s; }
+
+  .chip {
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .chip:hover {
+    transform: translateY(-2px);
+    border-color: var(--rose);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-name,
+    .hero-swirl,
+    .hero-person,
+    .hero-arrow,
+    .hero-music,
+    .hero-swirl img {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    .hero-arrow-mobile {
+      animation: none !important;
+      opacity: 1 !important;
+    }
+
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+  }
 </style>
 </head>
 <body>
@@ -628,25 +751,25 @@
 
   <!-- ABOUT -->
   <section class="about" id="about">
-    <div class="about-heading">
+    <div class="about-heading reveal">
       <h2>the<br>human<br>behind<br>the code</h2>
       <img class="about-doodle" src="assets/d1.svg" alt="">
     </div>
     <div class="about-body">
-      <p class="about-tagline">"It works on my machine" is a lie I've told myself.</p>
-      <p>Four semesters into a <strong>BS in Computer Science at NUST</strong>, and I've broken a project 47 times this semester. Fixed it 46 times. My CGPA hasn't gotten quite the same attention as my GitHub commits, but I've spent more hours debugging pointers than I care to admit &mdash; and I still don't like them.</p>
-      <p>I'm most interested in <strong>cybersecurity, backend development, and machine learning</strong>, with a side obsession for calculus, modern physics, and assembly language. Currently down a quantum computing rabbit hole and not mad about it.</p>
-      <p>When I'm not staring at a terminal, I'm probably losing at cards (badly), aggressively playing badminton, or making ramyeon way too slowly because I overthink the bloom. Looking for my first internship &mdash; happy to be paid in mentorship and a cola.</p>
+      <p class="about-tagline reveal">"It works on my machine" is a lie I've told myself.</p>
+      <p class="reveal reveal-delay-1">Four semesters into a <strong>BS in Computer Science at NUST</strong>, and I've broken a project 47 times this semester. Fixed it 46 times. My CGPA hasn't gotten quite the same attention as my GitHub commits, but I've spent more hours debugging pointers than I care to admit &mdash; and I still don't like them.</p>
+      <p class="reveal reveal-delay-2">I'm most interested in <strong>cybersecurity, backend development, and machine learning</strong>, with a side obsession for calculus, modern physics, and assembly language. Currently down a quantum computing rabbit hole and not mad about it.</p>
+      <p class="reveal reveal-delay-3">When I'm not staring at a terminal, I'm probably losing at cards (badly), aggressively playing badminton, or making ramyeon way too slowly because I overthink the bloom. Looking for my first internship &mdash; happy to be paid in mentorship and a cola.</p>
     </div>
   </section>
 
   <!-- SKILLS -->
   <section class="skills" id="skills">
-    <div class="skills-header">
+    <div class="skills-header reveal">
       <h2>What I build with</h2>
     </div>
     <div class="skills-grid">
-      <div class="skills-group">
+      <div class="skills-group reveal reveal-delay-1">
         <h3>Languages</h3>
         <div class="chips">
           <span class="chip">Python</span>
@@ -658,7 +781,7 @@
           <span class="chip">PHP</span>
         </div>
       </div>
-      <div class="skills-group">
+      <div class="skills-group reveal reveal-delay-2">
         <h3>Frameworks</h3>
         <div class="chips">
           <span class="chip">React</span>
@@ -668,7 +791,7 @@
           <span class="chip">Socket.io</span>
         </div>
       </div>
-      <div class="skills-group">
+      <div class="skills-group reveal reveal-delay-3">
         <h3>Databases</h3>
         <div class="chips">
           <span class="chip">MongoDB</span>
@@ -677,7 +800,7 @@
           <span class="chip">SQLite</span>
         </div>
       </div>
-      <div class="skills-group">
+      <div class="skills-group reveal reveal-delay-4">
         <h3>Tools</h3>
         <div class="chips">
           <span class="chip">JWT</span>
@@ -692,12 +815,12 @@
 
   <!-- PROJECTS -->
   <section class="projects" id="projects">
-    <div class="projects-header">
+    <div class="projects-header reveal">
       <h2>Featured Projects</h2>
     </div>
     <div class="project-grid">
 
-      <div class="project-card">
+      <div class="project-card reveal-fade reveal-delay-1">
         <div class="pin-dot"></div>
         <h3>Assembly-Level Virtual Machine</h3>
         <span class="project-date">Mar &ndash; Apr 2026</span>
@@ -708,10 +831,9 @@
           <span>Irvine32</span>
           <span>Python GUI</span>
         </div>
-        <a class="project-link" href="#">GitHub Repository →</a>
       </div>
 
-      <div class="project-card">
+      <div class="project-card reveal-fade reveal-delay-2">
         <div class="pin-dot"></div>
         <h3>The Plot Weaver</h3>
         <span class="project-date">Mar &ndash; Apr 2026</span>
@@ -722,10 +844,9 @@
           <span>React</span>
           <span>Graphviz</span>
         </div>
-        <a class="project-link" href="#">GitHub Repository →</a>
       </div>
 
-      <div class="project-card">
+      <div class="project-card reveal-fade reveal-delay-3">
         <div class="pin-dot"></div>
         <h3>Epidemiological Social Network Simulator</h3>
         <span class="project-date">NUST</span>
@@ -735,10 +856,9 @@
           <span>D3.js</span>
           <span>Canvas API</span>
         </div>
-        <a class="project-link" href="#">GitHub Repository →</a>
       </div>
 
-      <div class="project-card">
+      <div class="project-card reveal-fade reveal-delay-4">
         <div class="pin-dot"></div>
         <h3>Planetarium</h3>
         <span class="project-date">Android</span>
@@ -748,10 +868,9 @@
           <span>Android</span>
           <span>MVVM</span>
         </div>
-        <a class="project-link" href="#">GitHub Repository →</a>
       </div>
 
-      <div class="project-card">
+      <div class="project-card reveal-fade reveal-delay-5">
         <div class="pin-dot"></div>
         <h3>Streamline: AI Movie Recommender</h3>
         <span class="project-date">NUST</span>
@@ -762,10 +881,9 @@
           <span>PyTorch</span>
           <span>SQLite</span>
         </div>
-        <a class="project-link" href="#">GitHub Repository →</a>
       </div>
 
-      <div class="project-card">
+      <div class="project-card reveal-fade reveal-delay-6">
         <div class="pin-dot"></div>
         <h3>TeamOps Kanban Board</h3>
         <span class="project-date">NUST</span>
@@ -775,10 +893,9 @@
           <span>Socket.IO</span>
           <span>Tailwind</span>
         </div>
-        <a class="project-link" href="#">GitHub Repository →</a>
       </div>
 
-      <div class="project-card">
+      <div class="project-card reveal-fade reveal-delay-7">
         <div class="pin-dot"></div>
         <h3>Zero-Knowledge Attendance System</h3>
         <span class="project-date">NUST</span>
@@ -788,7 +905,6 @@
           <span>face-api.js</span>
           <span>AES-256</span>
         </div>
-        <a class="project-link" href="#">GitHub Repository →</a>
       </div>
 
     </div>
@@ -796,17 +912,17 @@
 
   <!-- CERTIFICATIONS -->
   <section class="certifications" id="certifications">
-    <div class="certifications-header">
+    <div class="certifications-header reveal">
       <h2>Paper trail</h2>
     </div>
     <div class="cert-grid">
-      <div class="cert-card">
+      <div class="cert-card reveal reveal-delay-1">
         <h3>Supervised Machine Learning: Regression and Classification</h3>
         <p>DeepLearning.AI</p>
         <p>Issued Aug 2026</p>
         <span class="cred-id">Credential ID D2JXU0NXATYN</span>
       </div>
-      <div class="cert-card">
+      <div class="cert-card reveal reveal-delay-2">
         <h3>AI For Everyone</h3>
         <p>DeepLearning.AI</p>
         <p>Issued Jul 2026</p>
@@ -817,15 +933,38 @@
 
   <!-- CONTACT / FOOTER -->
   <footer class="contact" id="contact">
-    <h2>Let's talk</h2>
-    <p class="sub">DM me about bad code, history, politics, k-dramas, or why pointers haunt me.</p>
-    <div class="contact-links">
+    <h2 class="reveal">Let's talk</h2>
+    <p class="sub reveal reveal-delay-1">DM me about bad code, history, politics, k-dramas, or why pointers haunt me.</p>
+    <div class="contact-links reveal reveal-delay-2">
       <a href="https://github.com/ZUNNI4624" target="_blank" rel="noopener">GitHub ↗</a>
       <a href="https://www.linkedin.com/in/zunairah-sarwar-a01a9a355/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a href="mailto:zunairah356@gmail.com">Email ↗</a>
     </div>
     <p class="footer-note">Made by Zunairah Sarwar &middot; 2026</p>
   </footer>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var revealEls = document.querySelectorAll('.reveal, .reveal-fade');
+
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealEls.forEach(function (el) { el.classList.add('in-view'); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+      revealEls.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
 
 </body>
 </html>
